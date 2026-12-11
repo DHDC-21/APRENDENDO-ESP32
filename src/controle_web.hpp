@@ -7,8 +7,19 @@
 class ControleWeb {
     public:
         ControleWeb(const char *ssid, const char *password);
+        void begin();
+        void handleClient();
+
+
     private:
-        // Adicione membros privados conforme necessário
+        const char *ssid;
+        const char *password;
+        WebServer server;
+        bool filesystemReady = false;
+        bool ledState = false;
+        String joystickCommand = "stop";
+
+        void paginaWeb();
 };
 
 #endif

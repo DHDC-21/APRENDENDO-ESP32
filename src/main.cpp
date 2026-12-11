@@ -3,10 +3,11 @@
 #include "controle_web.hpp"
 
 
-bool giroflexState = true;
+bool giroflexState = false;
 Giroflex giroflex;
 
 bool controleWebState = true;
+ControleWeb *controleWeb = nullptr;
 
 // Executa ao iniciar o programa
 void setup() {
@@ -14,13 +15,16 @@ void setup() {
 	Serial.println("Olá, mundo!");
 	
 	if (giroflexState) giroflex.setupGiroflex(2, 26);
-	if (controleWebState) ControleWeb controleWeb("DHDC-ESP32", "dhdc-esp32");
-	
+	if (controleWebState) {
+		controleWeb = new ControleWeb("DHDC-ESP32", "dhdc-esp32");
+		controleWeb->begin();
+	}
 }
 
 
 
 // Executa em loop
 void loop() {
+	if (controleWeb != nullptr) controleWeb->handleClient();
 	if (giroflexState) giroflex.voidGiroflex();
 }
